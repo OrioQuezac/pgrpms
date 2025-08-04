@@ -107,7 +107,7 @@ popd
 %doc README.rst
 %dir %{python3_sitearch}/%{sname}
 
-%{python3_sitelib}/psycopg-%{version}-py%{py3ver}.egg-info/*
+%{python3_sitelib}/psycopg-%{version}-py%{py3ver}.egg-info
 %{python3_sitelib}/psycopg/*.py
 %{python3_sitelib}/psycopg/crdb/*.py*
 %{python3_sitelib}/psycopg/pq/*.py*
