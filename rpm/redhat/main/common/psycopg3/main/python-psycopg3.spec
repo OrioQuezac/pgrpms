@@ -65,6 +65,12 @@ Documentation and example files for the psycopg python PostgreSQL
 database adapter.
 %endif
 
+%pre
+# Define old psycopg3 version on updates
+if [ $1 -gt 1 ] ; then
+%define old_version %(%{__ospython} -c "import psycopg; print(psycopg.__version__)")
+fi
+
 %prep
 %setup -q -n psycopg-%{version}
 
@@ -102,12 +108,18 @@ popd
 %{__rm} -f %{buildroot}%{python3_sitearch}/%{sname}/tests/test_async_keyword.py
 %endif
 
+%post
+# Remove old psycopg3 directory on updates
+if [ $1 -gt 1 ] ; then
+%{__rm} -rf %{python3_sitelib}/psycopg-%{old_version}-py%{py3ver}.egg-info
+fi
+
 %files
 %defattr(-,root,root)
 %doc README.rst
 %dir %{python3_sitearch}/%{sname}
 
-%{python3_sitelib}/psycopg-%{version}-py%{py3ver}.egg-info/*
+%{python3_sitelib}/psycopg-%{version}-py%{py3ver}.egg-info
 %{python3_sitelib}/psycopg/*.py
 %{python3_sitelib}/psycopg/crdb/*.py*
 %{python3_sitelib}/psycopg/pq/*.py*
